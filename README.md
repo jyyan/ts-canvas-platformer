@@ -7,13 +7,17 @@
 
 ## 畫面截圖
 
+桌機（鍵盤操作）：
+
 | 主選單 | 遊玩中 |
 |:------:|:------:|
 | ![主選單](docs/screenshots/menu.png) | ![遊玩中](docs/screenshots/gameplay.png) |
 
-手機橫向全螢幕 + 虛擬搖桿（左搖桿移動、右鈕跳躍）：
+手機橫向（左搖桿移動、右鈕跳躍，右上暫停/重來）：
 
-![手機版](docs/screenshots/mobile.png)
+| 手機主選單 | 手機遊玩中 |
+|:----------:|:----------:|
+| ![手機主選單](docs/screenshots/mobile-menu.png) | ![手機遊玩中](docs/screenshots/mobile-gameplay.png) |
 
 ## 快速開始
 
