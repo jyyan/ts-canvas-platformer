@@ -69,6 +69,10 @@
       #fullscreen-btn {
         right: 10px;
       }
+      /* 行動裝置不支援元素全螢幕(尤其 iOS Safari)，隱藏全螢幕鈕 */
+      body.has-touch #fullscreen-btn {
+        display: none;
+      }
 
       /* 觸控控制層（預設隱藏，觸控裝置才顯示） */
       #touch-controls {
@@ -156,11 +160,11 @@
       }
       body.in-game .btn-pause {
         display: flex;
-        right: 64px;
+        right: 10px;
       }
       body.in-game .btn-reset {
         display: flex;
-        right: 118px;
+        right: 64px;
       }
 
       /* 鍵盤提示（觸控裝置隱藏） */

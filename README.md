@@ -3,6 +3,18 @@
 純 TypeScript + HTML5 Canvas 自製的橫向捲軸平台遊戲，零遊戲框架依賴。
 支援 **3 種困難度**、**5 個關卡**，可在瀏覽器直接遊玩。
 
+🎮 **線上試玩**：<http://tech.jyyan.info/ts-canvas-platformer/>
+
+## 畫面截圖
+
+| 主選單 | 遊玩中 |
+|:------:|:------:|
+| ![主選單](docs/screenshots/menu.png) | ![遊玩中](docs/screenshots/gameplay.png) |
+
+手機橫向全螢幕 + 虛擬搖桿（左搖桿移動、右鈕跳躍）：
+
+![手機版](docs/screenshots/mobile.png)
+
 ## 快速開始
 
 ```bash
