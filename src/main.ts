@@ -77,6 +77,7 @@ const hasTouch =
 
 if (hasTouch) {
   document.body.classList.add("has-touch");
+  game.setTouchMode(true); // 畫面提示改用觸控用語
   const root = document.getElementById("touch-controls");
   if (root) new TouchControls(game.controller, root, () => game.isInGame);
 

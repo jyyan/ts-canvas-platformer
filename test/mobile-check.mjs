@@ -56,9 +56,12 @@ const snapshot = () =>
     };
   });
 
+const touchMode = await page.evaluate(() => window.__game.debug.touchMode);
+
 check(!!joystick, "虛擬搖桿存在");
 check(!!primary, "主按鈕存在");
 check(hasTouchClass, "body 有 has-touch（顯示觸控層）");
+check(touchMode === true, "觸控模式已啟用（畫面提示改觸控用語）");
 check(
   Math.abs(canvasBox.w / canvasBox.h - 960 / 576) < 0.02,
   `畫布維持 5:3 比例並填滿 (${canvasBox.w}x${canvasBox.h})`,

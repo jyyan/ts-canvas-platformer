@@ -52,6 +52,11 @@ export class Game {
     return this.input;
   }
 
+  /** 設定觸控模式：畫面提示文字改用搖桿/按鈕用語。 */
+  setTouchMode(touch: boolean) {
+    this.hud.touchMode = touch;
+  }
+
   /** 是否正在實際遊玩（遊玩中或暫停）；供觸控介面切換顯示哪些按鈕。 */
   get isInGame(): boolean {
     return (
@@ -65,6 +70,7 @@ export class Game {
     return {
       state: this.state as string,
       playerX: this.world ? Math.round(this.world.player.x) : 0,
+      touchMode: this.hud.touchMode,
     };
   }
 

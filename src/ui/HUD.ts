@@ -12,6 +12,9 @@ export interface HudData {
 
 /** 抬頭顯示與各種全螢幕畫面。 */
 export class HUD {
+  /** 觸控模式：畫面提示改用搖桿/按鈕用語而非鍵盤。 */
+  touchMode = false;
+
   constructor(private ctx: CanvasRenderingContext2D) {}
 
   drawHud(d: HudData) {
@@ -79,7 +82,9 @@ export class HUD {
       );
     });
     this.centerText(
-      "↑↓ 或 1/2/3 選擇 · Enter 開始",
+      this.touchMode
+        ? "搖桿上下選擇 · 開始鈕確認"
+        : "↑↓ 或 1/2/3 選擇 · Enter 開始",
       VIEW_H - 50,
       18,
       "#ddd",
@@ -89,15 +94,21 @@ export class HUD {
   drawPause() {
     this.overlay(0.5);
     this.centerText("暫停", VIEW_H / 2 - 20, 56, "#fff");
-    this.centerText("按 P 繼續 · R 重來本關", VIEW_H / 2 + 40, 20, "#ddd");
+    this.centerText(
+      this.touchMode ? "暫停鈕 繼續 · 重來鈕 重來本關" : "按 P 繼續 · R 重來本關",
+      VIEW_H / 2 + 40,
+      20,
+      "#ddd",
+    );
   }
 
   drawLevelComplete(nextName: string | null, score: number) {
     this.overlay(0.6);
     this.centerText("過關！", VIEW_H / 2 - 60, 56, "#2ecc40");
     this.centerText(`目前分數 ${score}`, VIEW_H / 2, 24, "#fff");
+    const go = this.touchMode ? "開始鈕" : "Enter";
     this.centerText(
-      nextName ? `Enter 前往 ${nextName}` : "Enter 繼續",
+      nextName ? `${go} 前往 ${nextName}` : `${go} 繼續`,
       VIEW_H / 2 + 50,
       20,
       "#ddd",
@@ -108,13 +119,23 @@ export class HUD {
     this.overlay(0.65);
     this.centerText("遊戲結束", VIEW_H / 2 - 40, 56, "#e74c3c");
     this.centerText(`最終分數 ${score}`, VIEW_H / 2 + 10, 24, "#fff");
-    this.centerText("Enter 回到主選單", VIEW_H / 2 + 60, 20, "#ddd");
+    this.centerText(
+      this.touchMode ? "開始鈕 回到主選單" : "Enter 回到主選單",
+      VIEW_H / 2 + 60,
+      20,
+      "#ddd",
+    );
   }
 
   drawGameWon(score: number) {
     this.overlay(0.7);
     this.centerText("🎉 全破！恭喜通關 🎉", VIEW_H / 2 - 50, 44, "#ffd700");
     this.centerText(`最終分數 ${score}`, VIEW_H / 2 + 10, 26, "#fff");
-    this.centerText("Enter 回到主選單", VIEW_H / 2 + 60, 20, "#ddd");
+    this.centerText(
+      this.touchMode ? "開始鈕 回到主選單" : "Enter 回到主選單",
+      VIEW_H / 2 + 60,
+      20,
+      "#ddd",
+    );
   }
 }
