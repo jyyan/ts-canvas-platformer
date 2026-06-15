@@ -20,6 +20,29 @@ function reclaimFocus() {
 window.addEventListener("pointerdown", reclaimFocus, { capture: true });
 window.addEventListener("load", reclaimFocus);
 
+// ---- 禁止行動裝置縮放（連點/雙擊放大、雙指 pinch）----
+// 即使有 user-scalable=no 與 touch-action:none，部分瀏覽器(尤其 iOS Safari)
+// 仍會雙擊放大；連續點跳躍鈕就會觸發。這裡在事件層級補上防護。
+let lastTouchEnd = 0;
+document.addEventListener(
+  "touchend",
+  (e) => {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 300) e.preventDefault(); // 擋掉雙擊縮放
+    lastTouchEnd = now;
+  },
+  { passive: false },
+);
+document.addEventListener(
+  "touchmove",
+  (e) => {
+    if (e.touches.length > 1) e.preventDefault(); // 擋掉雙指 pinch
+  },
+  { passive: false },
+);
+// iOS Safari 的縮放手勢（非標準事件）
+document.addEventListener("gesturestart", (e) => e.preventDefault());
+
 const ctx = canvas.getContext("2d");
 if (!ctx) throw new Error("無法取得 2D context");
 ctx.imageSmoothingEnabled = false;
@@ -67,7 +90,7 @@ if (hasTouch) {
 
 // ---- 全螢幕按鈕（並嘗試鎖定為橫向）----
 const fsBtn = document.getElementById("fullscreen-btn");
-fsBtn?.addEventListener("click", async () => {
+fsBtn?.addEventListener("pointerup", async () => {
   try {
     if (!document.fullscreenElement) {
       await (stage ?? document.documentElement).requestFullscreen();
