@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>超級瑪麗 · TypeScript</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #eee;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: none;
+        overscroll-behavior: none;
+      }
+
+      /* 舞台：填滿整個視窗，置中等比縮放畫布 */
+      #stage {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 30%, #1a1a3e, #0a0a1a);
+        touch-action: none;
+      }
+      #stage:focus {
+        outline: none;
+      }
+      canvas#game {
+        display: block;
+        image-rendering: pixelated;
+        border-radius: 4px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+        background: #5c94fc;
+      }
+
+      /* 右上角系統按鈕 */
+      .sys-btn {
+        position: fixed;
+        z-index: 20;
+        top: 10px;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        font-size: 18px;
+        line-height: 42px;
+        text-align: center;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+      #fullscreen-btn {
+        right: 10px;
+      }
+
+      /* 觸控控制層（預設隱藏，觸控裝置才顯示） */
+      #touch-controls {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        display: none;
+      }
+      body.has-touch #touch-controls {
+        display: block;
+      }
+
+      .joystick {
+        pointer-events: auto;
+        position: fixed;
+        left: 26px;
+        bottom: 26px;
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        touch-action: none;
+      }
+      .joystick-knob {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 60px;
+        height: 60px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.45);
+        border: 2px solid rgba(255, 255, 255, 0.6);
+      }
+
+      .touch-btn {
+        pointer-events: auto;
+        position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        font-weight: bold;
+        touch-action: none;
+        transition: filter 0.05s, transform 0.05s;
+      }
+      .touch-btn.active {
+        filter: brightness(1.5);
+        transform: scale(0.94);
+      }
+      /* 主按鈕：同一顆鈕依狀態換字換色（用 ::after 顯示文字） */
+      .btn-primary {
+        right: 26px;
+        bottom: 30px;
+        width: 104px;
+        height: 104px;
+        font-size: 24px;
+        background: rgba(46, 204, 64, 0.5); /* 預設(選單)：綠色開始 */
+        border-color: rgba(120, 255, 150, 0.7);
+      }
+      .btn-primary::after {
+        content: "開始";
+      }
+      body.in-game .btn-primary {
+        background: rgba(229, 37, 33, 0.55); /* 遊玩中：紅色跳 */
+        border-color: rgba(255, 120, 120, 0.7);
+      }
+      body.in-game .btn-primary::after {
+        content: "跳";
+      }
+
+      /* 暫停 / 重來：只在遊玩中顯示 */
+      .btn-pause,
+      .btn-reset {
+        display: none;
+        top: 10px;
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+      }
+      body.in-game .btn-pause {
+        display: flex;
+        right: 64px;
+      }
+      body.in-game .btn-reset {
+        display: flex;
+        right: 118px;
+      }
+
+      /* 鍵盤提示（觸控裝置隱藏） */
+      #hint {
+        position: fixed;
+        bottom: 8px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 12px;
+        opacity: 0.65;
+        pointer-events: none;
+        z-index: 16;
+      }
+      body.has-touch #hint {
+        display: none;
+      }
+
+      /* 直向時提示旋轉（僅觸控裝置） */
+      #rotate-hint {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: #0a0a1a;
+        text-align: center;
+        padding: 24px;
+      }
+      #rotate-hint .icon {
+        font-size: 56px;
+        animation: rot 1.6s ease-in-out infinite;
+      }
+      @keyframes rot {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(90deg);
+        }
+      }
+      @media (orientation: portrait) {
+        body.has-touch #rotate-hint {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage" tabindex="-1">
+      <canvas id="game" width="960" height="576"></canvas>
+    </div>
+
+    <div id="fullscreen-btn" class="sys-btn" title="全螢幕">⛶</div>
+
+    <div id="touch-controls">
+      <!-- 搖桿與按鈕由 TouchControls.ts 動態建立 -->
+    </div>
+
+    <div id="hint">←→/AD 移動 · 空白/↑ 跳躍 · P 暫停 · R 重來 · Enter 確認</div>
+
+    <div id="rotate-hint">
+      <div class="icon">📱</div>
+      <div>請將手機橫向擺放以獲得最佳體驗</div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
