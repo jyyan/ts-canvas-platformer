@@ -1,7 +1,7 @@
 {
-  "name": "super-mario-ts",
+  "name": "ts-canvas-platformer",
   "version": "1.0.0",
-  "description": "橫向捲軸超級瑪麗 — TypeScript + Canvas",
+  "description": "橫向捲軸像素冒險平台遊戲 — TypeScript + Canvas",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,4 +1,4 @@
-# 超級瑪麗 · TypeScript 橫向捲軸遊戲
+# 像素冒險 · TypeScript 橫向捲軸遊戲
 
 純 TypeScript + HTML5 Canvas 自製的橫向捲軸平台遊戲，零遊戲框架依賴。
 支援 **3 種困難度**、**5 個關卡**，可在瀏覽器直接遊玩。
@@ -28,7 +28,7 @@ npm run preview  # 預覽打包結果
 # 1. 初始化 git 並推到 GitHub（首次）
 git init
 git add -A
-git commit -m "init: super mario ts"
+git commit -m "init: ts canvas platformer"
 git branch -M main
 git remote add origin https://github.com/<帳號>/<repo>.git
 git push -u origin main

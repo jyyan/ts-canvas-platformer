@@ -61,7 +61,7 @@ export class HUD {
 
   drawMenu(difficulties: { label: string; key: string }[], selected: number) {
     this.overlay(0.55);
-    this.centerText("超級瑪麗", VIEW_H / 2 - 150, 64, "#ffd700");
+    this.centerText("像素冒險", VIEW_H / 2 - 150, 64, "#ffd700");
     this.centerText("TypeScript 橫向捲軸", VIEW_H / 2 - 100, 22, "#fff");
     this.centerText("選擇困難度", VIEW_H / 2 - 40, 24, "#fff");
 
